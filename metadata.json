@@ -1,0 +1,6 @@
+{
+  "name": "DubaiFragrance.my",
+  "description": "Luxury Arabian & Dubai perfume e-commerce platform for Malaysia with MYR pricing, custom PHP 8.2+ MVC & MySQL 8+ architecture, Billplz payment gateway, and Hostinger deployment suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

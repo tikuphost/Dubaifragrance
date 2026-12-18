@@ -1,0 +1,33 @@
+# ==============================================================================
+# DubaiFragrance.my — Root .htaccess for Hostinger Business Shared Hosting
+# Blocks direct web access to private application directories and routes all
+# public HTTP traffic safely into /public.
+# ==============================================================================
+
+Options -Indexes -MultiViews
+
+# Block direct access to sensitive files and directories
+<FilesMatch "(^\.env|\.sql$|\.log$|\.md$|composer\.(json|lock)|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS in production (uncomment after SSL certificate is active in Hostinger hPanel)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block direct HTTP requests to private backend folders
+    RewriteRule ^(app|config|database|routes|storage|docs|src)(/|$) - [F,L,NC]
+
+    # Allow installer only while /storage/installed.lock does NOT exist
+    RewriteCond %{REQUEST_URI} ^/install(/|$) [NC]
+    RewriteCond %{DOCUMENT_ROOT}/storage/installed.lock -f
+    RewriteRule ^ - [F,L]
+
+    # Route remaining requests cleanly to /public front controller
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_URI} !^/install(/|$)
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

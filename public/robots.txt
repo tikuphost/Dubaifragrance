@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /install/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /account/
+
+Sitemap: https://dubaifragrance.my/sitemap.xml

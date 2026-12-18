@@ -1,0 +1,75 @@
+:root {
+  --df-burgundy: #4B111B;
+  --df-deep-wine: #2B080D;
+  --df-champagne: #E5C18A;
+  --df-blush: #EBC3BB;
+  --df-ivory: #FFF7EF;
+  --df-charcoal: #28201F;
+}
+
+.df-body {
+  background-color: var(--df-ivory);
+  color: var(--df-charcoal);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.df-serif, h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.df-announcement {
+  background-color: var(--df-deep-wine);
+  color: var(--df-champagne);
+  letter-spacing: 0.02em;
+}
+
+.df-navbar {
+  background-color: rgba(255, 247, 239, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.df-brand {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--df-burgundy);
+}
+
+.df-nav-link {
+  color: var(--df-charcoal);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.df-nav-link:hover {
+  color: var(--df-burgundy);
+}
+
+.df-btn-primary {
+  background-color: var(--df-burgundy);
+  color: var(--df-ivory);
+  border: 1px solid var(--df-burgundy);
+}
+
+.df-btn-primary:hover {
+  background-color: var(--df-deep-wine);
+  color: var(--df-champagne);
+}
+
+.df-btn-gold {
+  background-color: var(--df-champagne);
+  color: var(--df-deep-wine);
+  border: none;
+  font-weight: 600;
+}
+
+.df-footer {
+  background-color: var(--df-deep-wine);
+  color: var(--df-ivory);
+}
+
+.text-champagne {
+  color: var(--df-champagne) !important;
+}
