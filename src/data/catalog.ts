@@ -1,3 +1,10 @@
+import heroSignatureImg from '../assets/images/hero_dubai_signature_1797513955266.jpg';
+import oudBurgundyImg from '../assets/images/product_oud_burgundy_1797513957518.jpg';
+import blushRoseImg from '../assets/images/product_blush_rose_1797513956192.jpg';
+import amberElixirImg from '../assets/images/product_amber_elixir_1797513958844.jpg';
+import azureMuskImg from '../assets/images/product_azure_musk_1797513959464.jpg';
+import editorialAtelierImg from '../assets/images/editorial_perfume_atelier_1797513960034.jpg';
+
 export interface ProductVariant {
   id: string;
   sku: string;
@@ -38,17 +45,17 @@ export interface PerfumeProduct {
 }
 
 export const HERO_IMAGES = {
-  signature: '/src/assets/images/hero_dubai_signature_1797513955266.jpg',
-  atelier: '/src/assets/images/editorial_perfume_atelier_1797513960034.jpg',
+  signature: heroSignatureImg,
+  atelier: editorialAtelierImg,
 };
 
 export const PRODUCT_IMAGES = {
-  desertRose: '/src/assets/images/hero_dubai_signature_1797513955266.jpg',
-  oudBurgundy: '/src/assets/images/product_oud_burgundy_1797513957518.jpg',
-  blushRose: '/src/assets/images/product_blush_rose_1797513956192.jpg',
-  amberElixir: '/src/assets/images/product_amber_elixir_1797513958844.jpg',
-  azureMusk: '/src/assets/images/product_azure_musk_1797513959464.jpg',
-  atelier: '/src/assets/images/editorial_perfume_atelier_1797513960034.jpg',
+  desertRose: heroSignatureImg,
+  oudBurgundy: oudBurgundyImg,
+  blushRose: blushRoseImg,
+  amberElixir: amberElixirImg,
+  azureMusk: azureMuskImg,
+  atelier: editorialAtelierImg,
 };
 
 export const LUXURY_BRANDS = [
