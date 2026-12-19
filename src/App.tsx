@@ -11,6 +11,7 @@ import {
   Check,
   Star,
   User,
+  Menu,
 } from 'lucide-react';
 import {
   BRAND_PHILOSOPHY,
@@ -64,8 +65,10 @@ export default function App() {
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [heroIndex, setHeroIndex] = useState(0);
 
-  // Navigation Dropdowns & Blog filter
+  // Navigation Dropdowns, Mobile Drawer & Blog filter
   const [openDropdown, setOpenDropdown] = useState<'collections' | 'blog' | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSubmenu, setMobileSubmenu] = useState<'collections' | 'blog' | null>('collections');
   const [blogFilter, setBlogFilter] = useState<string>('all');
 
   // Carousels
@@ -159,6 +162,7 @@ export default function App() {
     setSelectedCategory(categorySlug);
     setSelectedBrand('all');
     setOpenDropdown(null);
+    setMobileMenuOpen(false);
     setPage('catalogue');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -167,12 +171,14 @@ export default function App() {
     setSelectedBrand(brandSlug);
     setSelectedCategory('all');
     setOpenDropdown(null);
+    setMobileMenuOpen(false);
     setPage('catalogue');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollToOurBrands = () => {
     setOpenDropdown(null);
+    setMobileMenuOpen(false);
     if (page !== 'home') {
       setPage('home');
       window.setTimeout(() => {
@@ -186,7 +192,15 @@ export default function App() {
   const openBlogTopic = (topic: string) => {
     setBlogFilter(topic);
     setOpenDropdown(null);
+    setMobileMenuOpen(false);
     setPage('blog');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigatePage = (next: ActivePage) => {
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+    setPage(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -267,27 +281,31 @@ export default function App() {
         className="sticky top-0 z-40 bg-[#FFF7EF]/95 backdrop-blur-md border-b border-[#28201F]/10"
         onMouseLeave={() => setOpenDropdown(null)}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-          <button
-            type="button"
-            onClick={() => {
-              setOpenDropdown(null);
-              setPage('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="font-serif text-2xl font-bold tracking-tight text-[#4B111B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B111B] rounded"
-          >
-            DubaiFragrance.my
-          </button>
-
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#28201F]/85">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
-              onClick={() => {
-                setOpenDropdown(null);
-                setPage('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden w-10 h-10 -ml-1 rounded-lg flex items-center justify-center text-[#2B080D] hover:bg-[#4B111B]/8 transition-colors shrink-0"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigatePage('home')}
+              className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#4B111B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B111B] rounded"
+            >
+              DubaiFragrance.my
+            </button>
+          </div>
+
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-[#28201F]/85">
+            <button
+              type="button"
+              onClick={() => navigatePage('home')}
               className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#4B111B] ${
                 page === 'home' ? 'text-[#4B111B] font-semibold' : ''
               }`}
@@ -436,15 +454,15 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {currentUser ? (
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#4B111B] hover:bg-[#4B111B]/5 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs font-medium text-[#4B111B] hover:bg-[#4B111B]/5 rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <User className="w-4 h-4" />
-                <span>{currentUser.fullName.split(' ')[0]}</span>
+                <span className="hidden xs:inline sm:inline">{currentUser.fullName.split(' ')[0]}</span>
               </button>
             ) : (
               <div className="flex items-center gap-1 text-xs font-medium text-[#28201F]/80">
@@ -454,19 +472,20 @@ export default function App() {
                     setAuthMode('signin');
                     setAuthOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-2 hover:text-[#4B111B] transition-colors whitespace-nowrap shrink-0"
+                  aria-label="Sign In"
+                  className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-2 hover:text-[#4B111B] transition-colors whitespace-nowrap shrink-0"
                 >
                   <User className="w-4 h-4 text-[#4B111B]" />
-                  <span>Sign In</span>
+                  <span className="hidden sm:inline">Sign In</span>
                 </button>
-                <span className="hidden sm:inline text-[#28201F]/30" aria-hidden="true">/</span>
+                <span className="hidden md:inline text-[#28201F]/30" aria-hidden="true">/</span>
                 <button
                   type="button"
                   onClick={() => {
                     setAuthMode('register');
                     setAuthOpen(true);
                   }}
-                  className="hidden sm:inline-flex px-2 py-2 hover:text-[#4B111B] transition-colors whitespace-nowrap shrink-0"
+                  className="hidden md:inline-flex px-2 py-2 hover:text-[#4B111B] transition-colors whitespace-nowrap shrink-0"
                 >
                   Register
                 </button>
@@ -476,69 +495,208 @@ export default function App() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg bg-[#4B111B] text-[#FFF7EF] hover:bg-[#2B080D] transition-colors whitespace-nowrap shrink-0"
+              aria-label={`Shopping bag with ${cartCount} items`}
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs font-medium rounded-lg bg-[#4B111B] text-[#FFF7EF] hover:bg-[#2B080D] transition-colors whitespace-nowrap shrink-0"
             >
               <ShoppingBag className="w-4 h-4 text-[#E5C18A]" />
-              <span>Bag ({cartCount})</span>
+              <span className="hidden sm:inline">Bag</span>
+              <span>({cartCount})</span>
             </button>
           </div>
         </div>
 
-        {/* Mobile Quick Nav */}
-        <div className="md:hidden border-t border-[#28201F]/8 px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-medium">
-          {(
-            [
-              ['home', 'Home'],
-              ['catalogue', 'Collections'],
-              ['stores', 'Our Stores'],
-              ['about', 'About Us'],
-              ['blog', 'Blog'],
-              ['contact', 'Contact'],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setPage(key)}
-              className={`px-3 py-1.5 rounded-md whitespace-nowrap ${
-                page === key ? 'bg-[#4B111B] text-[#FFF7EF]' : 'text-[#28201F]/75'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {/* Mobile & Tablet Expandable Navigation Menu */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-[#28201F]/10 bg-white shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+            <div className="px-4 py-4 space-y-1">
+              <button
+                type="button"
+                onClick={() => navigatePage('home')}
+                className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  page === 'home' ? 'bg-[#FFF7EF] text-[#4B111B] font-semibold' : 'text-[#28201F]'
+                }`}
+              >
+                Home
+              </button>
+
+              {/* Collections Accordion */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileSubmenu((prev) => (prev === 'collections' ? null : 'collections'))
+                  }
+                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#28201F]"
+                >
+                  <span>Collections</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#4B111B] transition-transform ${
+                      mobileSubmenu === 'collections' ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {mobileSubmenu === 'collections' && (
+                  <div className="pl-4 pr-2 pb-2 grid grid-cols-2 gap-1.5">
+                    {[
+                      { label: 'All products', action: () => navigateToCategory('all') },
+                      { label: 'Our Brands', action: scrollToOurBrands },
+                      { label: 'Men', action: () => navigateToCategory('for-him') },
+                      { label: 'Women', action: () => navigateToCategory('for-her') },
+                      { label: 'Bukhoor', action: () => navigateToCategory('bukhoor') },
+                      { label: 'Air Freshener', action: () => navigateToCategory('air-freshener') },
+                    ].map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={item.action}
+                        className="text-left px-3 py-2 rounded-lg text-xs font-medium bg-[#FFF7EF] text-[#28201F]/85 hover:text-[#4B111B]"
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigatePage('stores')}
+                className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  page === 'stores' ? 'bg-[#FFF7EF] text-[#4B111B] font-semibold' : 'text-[#28201F]'
+                }`}
+              >
+                Our Stores
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigatePage('about')}
+                className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  page === 'about' ? 'bg-[#FFF7EF] text-[#4B111B] font-semibold' : 'text-[#28201F]'
+                }`}
+              >
+                About Us
+              </button>
+
+              {/* Blog Accordion */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobileSubmenu((prev) => (prev === 'blog' ? null : 'blog'))}
+                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-[#28201F]"
+                >
+                  <span>Blog</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#4B111B] transition-transform ${
+                      mobileSubmenu === 'blog' ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {mobileSubmenu === 'blog' && (
+                  <div className="pl-4 pr-2 pb-2 grid grid-cols-2 gap-1.5">
+                    {[
+                      { label: 'Fragrance Stories', topic: 'all' },
+                      { label: 'Oud Layering Guide', topic: 'layering' },
+                      { label: 'House Spotlights', topic: 'spotlight' },
+                      { label: 'Gifting & Hantaran', topic: 'gifting' },
+                    ].map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => openBlogTopic(item.topic)}
+                        className="text-left px-3 py-2 rounded-lg text-xs font-medium bg-[#FFF7EF] text-[#28201F]/85 hover:text-[#4B111B]"
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => navigatePage('contact')}
+                className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  page === 'contact' ? 'bg-[#FFF7EF] text-[#4B111B] font-semibold' : 'text-[#28201F]'
+                }`}
+              >
+                Contact
+              </button>
+
+              {/* Mobile Sign In / Register Actions */}
+              <div className="pt-3 mt-2 border-t border-[#28201F]/10 grid grid-cols-2 gap-2.5">
+                {currentUser ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setAuthOpen(true);
+                    }}
+                    className="col-span-2 py-2.5 px-4 rounded-lg bg-[#4B111B] text-[#FFF7EF] text-xs font-medium"
+                  >
+                    My Account ({currentUser.fullName.split(' ')[0]})
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setAuthMode('signin');
+                        setAuthOpen(true);
+                      }}
+                      className="py-2.5 px-4 rounded-lg border border-[#4B111B]/30 text-[#4B111B] text-xs font-semibold"
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setAuthMode('register');
+                        setAuthOpen(true);
+                      }}
+                      className="py-2.5 px-4 rounded-lg bg-[#4B111B] text-[#FFF7EF] text-xs font-semibold"
+                    >
+                      Register
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       <main className="flex-1">
         {page === 'home' && (
           <>
             {/* 1. HERO BANNER — Full-width */}
-            <section className="relative w-full bg-[#2B080D] overflow-hidden min-h-[500px] lg:min-h-[620px] flex items-center">
+            <section className="relative w-full bg-[#2B080D] overflow-hidden min-h-[440px] sm:min-h-[520px] lg:min-h-[620px] flex items-center">
               <img
                 src={slide.image}
                 alt={slide.title}
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#2B080D]/90 via-[#2B080D]/55 to-[#2B080D]/15" />
+              <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#2B080D]/95 via-[#2B080D]/65 to-[#2B080D]/20" />
 
-              <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+              <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:py-20 lg:py-28">
                 <div className="max-w-2xl">
-                  <p className="text-xs sm:text-sm font-medium text-[#E5C18A] tracking-wide mb-3">
+                  <p className="text-xs sm:text-sm font-medium text-[#E5C18A] tracking-wide mb-2.5 sm:mb-3">
                     {slide.eyebrow}
                   </p>
-                  <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#FFF7EF] leading-[1.06] mb-5">
+                  <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-[#FFF7EF] leading-[1.08] mb-4 sm:mb-5">
                     {slide.title}
                   </h1>
-                  <p className="text-sm sm:text-base text-[#FFF7EF]/85 leading-relaxed mb-8 max-w-xl">
+                  <p className="text-sm sm:text-base text-[#FFF7EF]/85 leading-relaxed mb-7 sm:mb-8 max-w-xl">
                     {slide.subtitle}
                   </p>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <button
                       type="button"
                       onClick={() => navigateToCategory(slide.targetCategory)}
-                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-[#E5C18A] text-[#2B080D] text-sm font-semibold hover:bg-[#FFF7EF] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-lg bg-[#E5C18A] text-[#2B080D] text-sm font-semibold hover:bg-[#FFF7EF] transition-colors whitespace-nowrap"
                     >
                       <span>{slide.ctaLabel}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -549,7 +707,7 @@ export default function App() {
                         setSelectedCategory('all');
                         setPage('catalogue');
                       }}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-[#FFF7EF]/40 text-[#FFF7EF] text-sm font-medium hover:bg-white/10 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-[#FFF7EF]/40 text-[#FFF7EF] text-sm font-medium hover:bg-white/10 transition-colors whitespace-nowrap"
                     >
                       <span>Shop All Fragrances</span>
                     </button>
@@ -558,7 +716,7 @@ export default function App() {
               </div>
 
               {/* Hero Slider Controls */}
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3">
+              <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3">
                 {HERO_SLIDES.map((s, idx) => (
                   <button
                     key={s.title}
@@ -594,11 +752,11 @@ export default function App() {
             </section>
 
             {/* 2. BEST SELLERS — Four-column premium product cards */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-7 sm:mb-10">
                 <div>
                   <p className="text-xs font-medium text-[#4B111B] mb-1">Most Coveted Signatures</p>
-                  <h2 className="font-serif text-4xl font-semibold text-[#2B080D]">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D]">
                     Best Sellers
                   </h2>
                 </div>
@@ -608,12 +766,12 @@ export default function App() {
                     setSortBy('bestsellers');
                     setPage('catalogue');
                   }}
-                  className="text-sm font-medium text-[#4B111B] hover:underline whitespace-nowrap"
+                  className="self-start sm:self-auto text-sm font-medium text-[#4B111B] hover:underline whitespace-nowrap"
                 >
                   View All Best Sellers &rarr;
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {bestsellers.map((p) => (
                   <ProductCard
                     key={p.id}
@@ -628,16 +786,16 @@ export default function App() {
             </section>
 
             {/* 3. NEW ARRIVALS — Product carousel */}
-            <section className="bg-white border-y border-[#28201F]/8 py-16">
+            <section className="bg-white border-y border-[#28201F]/8 py-12 sm:py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-end justify-between gap-4 mb-10">
+                <div className="flex items-end justify-between gap-4 mb-7 sm:mb-10">
                   <div>
                     <p className="text-xs font-medium text-[#4B111B] mb-1">Fresh from Dubai Ateliers</p>
-                    <h2 className="font-serif text-4xl font-semibold text-[#2B080D]">
+                    <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D]">
                       New Arrivals
                     </h2>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       aria-label="Scroll new arrivals left"
@@ -645,7 +803,7 @@ export default function App() {
                         scrollCarousel(newArrivalsRef, -1);
                         setNewArrivalPage((p) => Math.max(0, p - 1));
                       }}
-                      className="w-10 h-10 rounded-full border border-[#28201F]/15 flex items-center justify-center text-[#28201F] hover:border-[#4B111B] hover:text-[#4B111B] transition-colors"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#28201F]/15 flex items-center justify-center text-[#28201F] hover:border-[#4B111B] hover:text-[#4B111B] transition-colors"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -656,7 +814,7 @@ export default function App() {
                         scrollCarousel(newArrivalsRef, 1);
                         setNewArrivalPage((p) => Math.min(2, p + 1));
                       }}
-                      className="w-10 h-10 rounded-full border border-[#28201F]/15 flex items-center justify-center text-[#28201F] hover:border-[#4B111B] hover:text-[#4B111B] transition-colors"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#28201F]/15 flex items-center justify-center text-[#28201F] hover:border-[#4B111B] hover:text-[#4B111B] transition-colors"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -665,12 +823,12 @@ export default function App() {
 
                 <div
                   ref={newArrivalsRef}
-                  className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth touch-scroll-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                   {newArrivals.map((p) => (
                     <div
                       key={p.id}
-                      className="min-w-[270px] sm:min-w-[295px] lg:min-w-[calc(25%-18px)] snap-start shrink-0 flex"
+                      className="w-[82vw] max-w-[295px] sm:w-[295px] sm:max-w-none lg:w-[calc(25%-18px)] snap-start shrink-0 flex"
                     >
                       <div className="w-full">
                         <ProductCard
@@ -685,7 +843,7 @@ export default function App() {
                   ))}
                 </div>
 
-                <div className="mt-6 flex items-center justify-between">
+                <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     {[0, 1, 2].map((dot) => (
                       <button
@@ -722,23 +880,23 @@ export default function App() {
             </section>
 
             {/* 4. SHOP BY CATEGORY — Men's, Women's, Unisex, Oud */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-              <div className="text-center max-w-2xl mx-auto mb-10">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+              <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
                 <p className="text-xs font-medium text-[#4B111B] mb-1">Curated Olfactory Families</p>
-                <h2 className="font-serif text-4xl font-semibold text-[#2B080D] mb-2">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D] mb-2">
                   Shop by Category
                 </h2>
                 <p className="text-sm text-[#28201F]/70">
                   Explore hand-selected Gulf perfumery tailored to your personal signature.
                 </p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                 {COLLECTIONS.map((col) => (
                   <button
                     key={col.slug}
                     type="button"
                     onClick={() => navigateToCategory(col.slug)}
-                    className="group relative aspect-[3/4] rounded-xl overflow-hidden text-left bg-[#2B080D]"
+                    className="group relative aspect-[4/5] sm:aspect-[3/4] rounded-xl overflow-hidden text-left bg-[#2B080D]"
                   >
                     <img
                       src={col.image}
@@ -747,15 +905,15 @@ export default function App() {
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B080D]/90 via-[#2B080D]/25 to-transparent" />
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <h3 className="font-serif text-3xl font-semibold text-[#FFF7EF]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B080D]/92 via-[#2B080D]/30 to-transparent" />
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-6 sm:left-6 sm:right-6">
+                      <h3 className="font-serif text-xl sm:text-3xl font-semibold text-[#FFF7EF]">
                         {col.title}
                       </h3>
-                      <p className="text-xs text-[#E5C18A] mt-1 leading-relaxed">
+                      <p className="text-[11px] sm:text-xs text-[#E5C18A] mt-1 leading-relaxed line-clamp-2">
                         {col.subtitle}
                       </p>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FFF7EF] mt-3 group-hover:text-[#E5C18A] transition-colors">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#FFF7EF] mt-2 sm:mt-3 group-hover:text-[#E5C18A] transition-colors">
                         <span>Explore {col.title}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
@@ -769,11 +927,11 @@ export default function App() {
             <BrandsCarousel onSelectBrand={navigateToBrand} />
 
             {/* 6. FRAGRANCE STORIES — Editorial lifestyle imagery */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-7 sm:mb-10">
                 <div>
                   <p className="text-xs font-medium text-[#4B111B] mb-1">Journal &amp; Craftsmanship</p>
-                  <h2 className="font-serif text-4xl font-semibold text-[#2B080D]">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D]">
                     Fragrance Stories
                   </h2>
                 </div>
@@ -781,7 +939,7 @@ export default function App() {
                   Notes on maceration, Arabian layering rituals, and rare desert botanicals.
                 </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
                 {FRAGRANCE_STORIES.map((story) => (
                   <article
                     key={story.id}
@@ -796,9 +954,9 @@ export default function App() {
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="p-6 flex flex-col flex-1">
+                    <div className="p-5 sm:p-6 flex flex-col flex-1">
                       <div className="text-xs font-medium text-[#4B111B] mb-2">{story.kicker}</div>
-                      <h3 className="font-serif text-2xl font-semibold text-[#2B080D] leading-snug mb-2.5">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#2B080D] leading-snug mb-2.5">
                         {story.title}
                       </h3>
                       <p className="text-sm text-[#28201F]/70 leading-relaxed mb-5">
@@ -819,19 +977,19 @@ export default function App() {
             </section>
 
             {/* 7. CUSTOMER REVIEWS — Premium testimonial cards */}
-            <section className="bg-white border-y border-[#28201F]/8 py-16">
+            <section className="bg-white border-y border-[#28201F]/8 py-12 sm:py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center max-w-xl mx-auto mb-10">
+                <div className="text-center max-w-xl mx-auto mb-7 sm:mb-10">
                   <p className="text-xs font-medium text-[#4B111B] mb-1">Verified Malaysian Clients</p>
-                  <h2 className="font-serif text-4xl font-semibold text-[#2B080D]">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D]">
                     Customer Reviews
                   </h2>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
                   {CLIENT_REVIEWS.map((rev) => (
                     <blockquote
                       key={rev.id}
-                      className="bg-[#FFF7EF] border border-[#28201F]/10 rounded-xl p-7 flex flex-col justify-between"
+                      className="bg-[#FFF7EF] border border-[#28201F]/10 rounded-xl p-5 sm:p-7 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center gap-1 text-[#4B111B] mb-3" aria-label={`${rev.rating} out of 5 stars`}>
@@ -856,9 +1014,9 @@ export default function App() {
             </section>
 
             {/* 8. PROMOTIONAL BANNERS — Exclusive offers and collections */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <div className="lg:col-span-7 relative rounded-2xl overflow-hidden bg-[#4B111B] text-[#FFF7EF] min-h-[340px] flex items-end p-8 sm:p-10">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+                <div className="lg:col-span-7 relative rounded-2xl overflow-hidden bg-[#4B111B] text-[#FFF7EF] min-h-[280px] sm:min-h-[340px] flex items-end p-6 sm:p-10">
                   <img
                     src={PRODUCT_IMAGES.atelier}
                     alt="Exclusive Oud Reserve Offer"
@@ -871,7 +1029,7 @@ export default function App() {
                     <p className="text-xs font-medium text-[#E5C18A] mb-2">
                       Exclusive Privilege · Code DUBAI25
                     </p>
-                    <h2 className="font-serif text-3xl sm:text-4xl font-semibold mb-3">
+                    <h2 className="font-serif text-2xl sm:text-4xl font-semibold mb-3">
                       RM25 Instant Rebate on Reserve Orders Above RM300
                     </h2>
                     <p className="text-sm text-[#FFF7EF]/80 mb-5">
@@ -887,12 +1045,12 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 relative rounded-2xl overflow-hidden bg-[#EBC3BB]/40 border border-[#4B111B]/15 min-h-[340px] flex flex-col justify-between p-8 sm:p-10">
+                <div className="lg:col-span-5 relative rounded-2xl overflow-hidden bg-[#EBC3BB]/40 border border-[#4B111B]/15 min-h-[260px] sm:min-h-[340px] flex flex-col justify-between p-6 sm:p-10">
                   <div>
                     <p className="text-xs font-medium text-[#4B111B] mb-2">
                       Curated Discovery &amp; Travel Sets
                     </p>
-                    <h3 className="font-serif text-3xl font-semibold text-[#2B080D] mb-3">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2B080D] mb-3">
                       Atelier 4 × 15ml Coffret
                     </h3>
                     <p className="text-sm text-[#28201F]/75 leading-relaxed">
@@ -900,14 +1058,14 @@ export default function App() {
                       velvet travel case for RM169.00.
                     </p>
                   </div>
-                  <div className="pt-6 flex items-center justify-between gap-4">
+                  <div className="pt-6 flex flex-wrap items-center justify-between gap-3">
                     <span className="font-serif text-2xl font-semibold text-[#4B111B] tabular-price">
                       RM169.00
                     </span>
                     <button
                       type="button"
                       onClick={() => navigateToCategory('travel-sets')}
-                      className="px-5 py-2.5 rounded-lg bg-[#4B111B] text-[#FFF7EF] text-xs font-medium hover:bg-[#2B080D] transition-colors"
+                      className="px-5 py-2.5 rounded-lg bg-[#4B111B] text-[#FFF7EF] text-xs font-medium hover:bg-[#2B080D] transition-colors whitespace-nowrap"
                     >
                       Explore Travel Sets
                     </button>
@@ -917,21 +1075,21 @@ export default function App() {
             </section>
 
             {/* 9. BRAND PHILOSOPHY — Quality, authenticity, luxury */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-              <div className="bg-white border border-[#28201F]/10 rounded-2xl p-8 sm:p-12">
-                <div className="max-w-2xl mb-10">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+              <div className="bg-white border border-[#28201F]/10 rounded-2xl p-6 sm:p-10 lg:p-12">
+                <div className="max-w-2xl mb-7 sm:mb-10">
                   <p className="text-xs font-medium text-[#4B111B] mb-1">Our Maison Standard</p>
-                  <h2 className="font-serif text-4xl font-semibold text-[#2B080D]">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D]">
                     Quality, Authenticity &amp; Luxury
                   </h2>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
                   {BRAND_PHILOSOPHY.map((pillar) => (
-                    <div key={pillar.number} className="space-y-2.5">
+                    <div key={pillar.number} className="space-y-2">
                       <div className="font-serif text-3xl font-semibold text-[#E5C18A]">
                         {pillar.number}.
                       </div>
-                      <h3 className="font-serif text-2xl font-semibold text-[#2B080D]">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#2B080D]">
                         {pillar.title}
                       </h3>
                       <p className="text-sm text-[#28201F]/75 leading-relaxed">{pillar.body}</p>
@@ -942,21 +1100,21 @@ export default function App() {
             </section>
 
             {/* 10. NEWSLETTER — Elegant subscription section */}
-            <section className="bg-[#4B111B] text-[#FFF7EF] py-16">
+            <section className="bg-[#4B111B] text-[#FFF7EF] py-12 sm:py-16">
               <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <p className="text-xs font-medium text-[#E5C18A] mb-2">
                   DubaiFragrance.my Private List
                 </p>
-                <h2 className="font-serif text-4xl font-semibold mb-3">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold mb-3">
                   Receive Early Access to Limited Dubai Releases
                 </h2>
-                <p className="text-sm text-[#FFF7EF]/80 mb-8 max-w-xl mx-auto leading-relaxed">
+                <p className="text-sm text-[#FFF7EF]/80 mb-7 sm:mb-8 max-w-xl mx-auto leading-relaxed">
                   Join Malaysian fragrance collectors for private batch alerts, Raya gifting previews, and 10%
                   off your first order with code WELCOME10.
                 </p>
                 {newsletterJoined ? (
-                  <div className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#2B080D] text-[#E5C18A] text-sm font-medium">
-                    <Check className="w-4 h-4" />
+                  <div className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#2B080D] text-[#E5C18A] text-sm font-medium text-left sm:text-center">
+                    <Check className="w-4 h-4 shrink-0" />
                     <span>Welcome to the Private List. Your first-order code is WELCOME10.</span>
                   </div>
                 ) : (
@@ -993,31 +1151,31 @@ export default function App() {
 
         {/* Catalogue View */}
         {page === 'catalogue' && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#28201F]/10 mb-8">
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#28201F]/10 mb-6 sm:mb-8">
               <div>
                 <p className="text-xs font-medium text-[#4B111B] mb-1">
                   Malaysia MYR Catalogue · {filteredProducts.length} Fragrances
                 </p>
-                <h1 className="font-serif text-4xl font-semibold text-[#2B080D]">
+                <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D]">
                   Shop All Fragrances
                 </h1>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+                <div className="relative flex-1 sm:flex-none">
                   <Search className="w-4 h-4 text-[#28201F]/45 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search perfume, brand, notes..."
-                    className="pl-9 pr-3 py-2 text-sm bg-white border border-[#28201F]/15 rounded-lg w-60 focus:outline-none focus:border-[#4B111B]"
+                    className="pl-9 pr-3 py-2.5 sm:py-2 text-sm bg-white border border-[#28201F]/15 rounded-lg w-full sm:w-64 focus:outline-none focus:border-[#4B111B]"
                   />
                 </div>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="px-3 py-2 text-sm bg-white border border-[#28201F]/15 rounded-lg focus:outline-none focus:border-[#4B111B]"
+                  className="px-3 py-2.5 sm:py-2 text-sm bg-white border border-[#28201F]/15 rounded-lg w-full sm:w-auto focus:outline-none focus:border-[#4B111B]"
                 >
                   <option value="featured">Sort: Featured</option>
                   <option value="bestsellers">Sort: Best Sellers</option>
@@ -1028,8 +1186,8 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-              <div className="flex flex-wrap gap-1.5 p-1 bg-[#F3E7DB] rounded-lg">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7 sm:mb-8">
+              <div className="flex flex-nowrap sm:flex-wrap gap-1.5 p-1 bg-[#F3E7DB] rounded-lg overflow-x-auto touch-scroll-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {[
                   ['all', 'All products'],
                   ['for-him', 'Men'],
@@ -1044,7 +1202,7 @@ export default function App() {
                     key={slug}
                     type="button"
                     onClick={() => setSelectedCategory(slug)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       selectedCategory === slug
                         ? 'bg-[#4B111B] text-[#FFF7EF]'
                         : 'text-[#28201F]/75 hover:text-[#28201F]'
@@ -1055,13 +1213,13 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs">
-                <label className="flex items-center gap-2">
-                  <span className="text-[#28201F]/70">Brand:</span>
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
+                <label className="flex items-center gap-2 flex-1 sm:flex-none">
+                  <span className="text-[#28201F]/70 shrink-0">Brand:</span>
                   <select
                     value={selectedBrand}
                     onChange={(e) => setSelectedBrand(e.target.value)}
-                    className="px-2.5 py-1.5 bg-white border border-[#28201F]/15 rounded-md"
+                    className="flex-1 sm:flex-none px-2.5 py-2 sm:py-1.5 bg-white border border-[#28201F]/15 rounded-md"
                   >
                     <option value="all">All Houses</option>
                     {LUXURY_BRANDS.map((b) => (
@@ -1072,8 +1230,8 @@ export default function App() {
                   </select>
                 </label>
 
-                <label className="flex items-center gap-2">
-                  <span className="text-[#28201F]/70 tabular-price">Max: {formatMYR(maxPrice)}</span>
+                <label className="flex items-center gap-2 flex-1 sm:flex-none">
+                  <span className="text-[#28201F]/70 tabular-price whitespace-nowrap">Max: {formatMYR(maxPrice)}</span>
                   <input
                     type="range"
                     min={100}
@@ -1081,14 +1239,14 @@ export default function App() {
                     step={10}
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    className="accent-[#4B111B]"
+                    className="flex-1 sm:w-28 accent-[#4B111B]"
                   />
                 </label>
               </div>
             </div>
 
             {filteredProducts.length === 0 ? (
-              <div className="bg-white border border-[#28201F]/10 rounded-xl p-12 text-center">
+              <div className="bg-white border border-[#28201F]/10 rounded-xl p-8 sm:p-12 text-center">
                 <p className="font-serif text-2xl text-[#2B080D] mb-2">No matching fragrances found</p>
                 <p className="text-sm text-[#28201F]/65 mb-4">
                   Try clearing your brand filter or raising the MYR price ceiling.
@@ -1107,7 +1265,7 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {filteredProducts.map((p) => (
                   <ProductCard
                     key={p.id}
@@ -1203,18 +1361,26 @@ export default function App() {
 
       {/* Product Detail Modal */}
       {activeProduct && activeVariant && (
-        <div className="fixed inset-0 z-50 bg-[#2B080D]/60 backdrop-blur-[2px] overflow-y-auto p-4 md:p-8 flex items-center justify-center">
-          <div className="w-full max-w-4xl bg-[#FFF7EF] rounded-2xl shadow-2xl overflow-hidden border border-[#E5C18A]/40">
+        <div className="fixed inset-0 z-50 bg-[#2B080D]/60 backdrop-blur-[2px] overflow-y-auto p-3 sm:p-6 md:p-8 flex items-start md:items-center justify-center">
+          <div className="w-full max-w-4xl bg-[#FFF7EF] rounded-2xl shadow-2xl overflow-hidden border border-[#E5C18A]/40 my-auto">
             <div className="grid grid-cols-1 md:grid-cols-12">
-              <div className="md:col-span-6 bg-[#F6ECE2] relative min-h-[300px]">
+              <div className="md:col-span-6 bg-[#F6ECE2] relative aspect-[4/3] md:aspect-auto md:min-h-[380px]">
                 <img
                   src={activeProduct.image}
                   alt={activeProduct.name}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
+                <button
+                  type="button"
+                  onClick={() => setActiveProduct(null)}
+                  aria-label="Close product detail"
+                  className="md:hidden absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FFF7EF]/90 text-[#2B080D] flex items-center justify-center shadow"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <div className="md:col-span-6 p-6 sm:p-8 flex flex-col">
+              <div className="md:col-span-6 p-5 sm:p-8 flex flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div className="text-xs text-[#4B111B] font-medium">
                     {activeProduct.brand} · {activeProduct.concentration} · {activeVariant.sku}
@@ -1223,17 +1389,17 @@ export default function App() {
                     type="button"
                     onClick={() => setActiveProduct(null)}
                     aria-label="Close product detail"
-                    className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#28201F]/10"
+                    className="hidden md:flex w-8 h-8 rounded-lg items-center justify-center hover:bg-[#28201F]/10 shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <h2 className="font-serif text-3xl font-semibold text-[#2B080D] mt-1 mb-2">
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2B080D] mt-1 mb-2">
                   {activeProduct.name}
                 </h2>
 
-                <div className="flex items-baseline gap-2.5 tabular-price mb-4">
+                <div className="flex flex-wrap items-baseline gap-2.5 tabular-price mb-4">
                   <span className="text-2xl font-semibold text-[#4B111B]">
                     {formatMYR(getEffectivePrice(activeVariant))}
                   </span>
@@ -1265,7 +1431,7 @@ export default function App() {
                         key={v.id}
                         type="button"
                         onClick={() => setActiveVariant(v)}
-                        className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors ${
+                        className={`px-3 sm:px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors ${
                           activeVariant.id === v.id
                             ? 'bg-[#4B111B] text-[#FFF7EF] border-[#4B111B]'
                             : 'bg-white text-[#28201F] border-[#28201F]/15 hover:border-[#4B111B]'
@@ -1277,7 +1443,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="mt-auto flex items-center gap-3">
+                <div className="mt-auto flex items-center gap-2 sm:gap-3">
                   <input
                     type="number"
                     min={1}
@@ -1285,7 +1451,7 @@ export default function App() {
                     value={pdpQty}
                     onChange={(e) => setPdpQty(Math.max(1, Number(e.target.value) || 1))}
                     aria-label="Quantity"
-                    className="w-16 px-3 py-3 text-sm text-center bg-white border border-[#28201F]/15 rounded-lg tabular-price"
+                    className="w-14 sm:w-16 px-2 sm:px-3 py-3 text-sm text-center bg-white border border-[#28201F]/15 rounded-lg tabular-price shrink-0"
                   />
                   <button
                     type="button"
@@ -1294,7 +1460,7 @@ export default function App() {
                       setActiveProduct(null);
                       setCartOpen(true);
                     }}
-                    className="flex-1 py-3 rounded-lg bg-[#4B111B] text-[#FFF7EF] text-sm font-medium hover:bg-[#2B080D] transition-colors"
+                    className="flex-1 py-3 px-3 rounded-lg bg-[#4B111B] text-[#FFF7EF] text-xs sm:text-sm font-medium hover:bg-[#2B080D] transition-colors whitespace-nowrap"
                   >
                     Add to Bag · {formatMYR(getEffectivePrice(activeVariant) * pdpQty)}
                   </button>
@@ -1302,7 +1468,7 @@ export default function App() {
                     type="button"
                     onClick={() => toggleWishlist(activeProduct.id)}
                     aria-label="Save to wishlist"
-                    className="w-12 h-12 rounded-lg border border-[#28201F]/15 bg-white flex items-center justify-center text-[#4B111B] hover:bg-[#4B111B] hover:text-[#FFF7EF] transition-colors"
+                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg border border-[#28201F]/15 bg-white flex items-center justify-center text-[#4B111B] hover:bg-[#4B111B] hover:text-[#FFF7EF] transition-colors shrink-0"
                   >
                     <Heart className="w-4 h-4" fill={wishlist.includes(activeProduct.id) ? 'currentColor' : 'none'} />
                   </button>
@@ -1354,7 +1520,7 @@ export default function App() {
       />
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg bg-[#2B080D] text-[#FFF7EF] text-xs font-medium shadow-xl border border-[#E5C18A]/40">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 px-4 py-3 rounded-lg bg-[#2B080D] text-[#FFF7EF] text-xs font-medium shadow-xl border border-[#E5C18A]/40 text-center sm:text-left">
           {toast}
         </div>
       )}

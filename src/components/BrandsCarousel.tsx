@@ -226,10 +226,10 @@ export const BrandsCarousel: React.FC<BrandsCarouselProps> = ({ onSelectBrand })
   return (
     <section
       id="our-brands"
-      className="w-full bg-white border-y border-[#28201F]/8 py-14 sm:py-16 scroll-mt-20"
+      className="w-full bg-white border-y border-[#28201F]/8 py-10 sm:py-14 lg:py-16 scroll-mt-20"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-center text-[#28201F] mb-10">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
+        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-center text-[#28201F] mb-6 sm:mb-10">
           Our Brands
         </h2>
 
@@ -239,19 +239,19 @@ export const BrandsCarousel: React.FC<BrandsCarouselProps> = ({ onSelectBrand })
             type="button"
             aria-label="Previous brands"
             onClick={() => scrollByStep(-1)}
-            className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-[#28201F]/12 shadow-sm flex items-center justify-center text-[#28201F]/70 hover:text-[#4B111B] hover:border-[#4B111B]/40 transition-colors"
+            className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-[#28201F]/12 shadow-sm flex items-center justify-center text-[#28201F]/70 hover:text-[#4B111B] hover:border-[#4B111B]/40 transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
           {/* Edge Fades */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-white to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-9 sm:w-14 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-9 sm:w-14 bg-gradient-to-l from-white to-transparent z-10" />
 
           {/* Horizontal Logo Strip */}
           <div
             ref={trackRef}
-            className="flex items-center gap-10 sm:gap-14 lg:gap-16 overflow-x-auto px-14 sm:px-20 py-3 scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex items-center gap-7 sm:gap-12 lg:gap-16 overflow-x-auto px-10 sm:px-20 py-2 sm:py-3 scroll-smooth snap-x snap-mandatory touch-scroll-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {BRAND_SLIDES.map((brand) => {
               const isHighlighted = featuredSlug === brand.slug;
@@ -263,9 +263,9 @@ export const BrandsCarousel: React.FC<BrandsCarouselProps> = ({ onSelectBrand })
                   onFocus={() => setFeaturedSlug(brand.slug)}
                   onClick={() => onSelectBrand(brand.slug)}
                   aria-label={`Shop ${brand.name}`}
-                  className={`shrink-0 snap-center px-3 py-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B111B] rounded-lg ${
+                  className={`shrink-0 snap-center px-2 sm:px-3 py-1.5 sm:py-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B111B] rounded-lg scale-90 sm:scale-100 ${
                     isHighlighted
-                      ? 'text-[#2B080D] opacity-100 scale-[1.03]'
+                      ? 'text-[#2B080D] opacity-100 sm:scale-[1.03]'
                       : 'text-[#8C837E] opacity-65 hover:text-[#2B080D] hover:opacity-100'
                   }`}
                 >
@@ -280,7 +280,7 @@ export const BrandsCarousel: React.FC<BrandsCarouselProps> = ({ onSelectBrand })
             type="button"
             aria-label="Next brands"
             onClick={() => scrollByStep(1)}
-            className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-[#28201F]/12 shadow-sm flex items-center justify-center text-[#28201F]/70 hover:text-[#4B111B] hover:border-[#4B111B]/40 transition-colors"
+            className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-[#28201F]/12 shadow-sm flex items-center justify-center text-[#28201F]/70 hover:text-[#4B111B] hover:border-[#4B111B]/40 transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

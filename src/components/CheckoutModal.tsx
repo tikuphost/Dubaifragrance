@@ -109,11 +109,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ open, items, user,
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#2B080D]/60 backdrop-blur-[2px] overflow-y-auto p-4 md:p-8 flex items-start justify-center">
+    <div className="fixed inset-0 z-50 bg-[#2B080D]/60 backdrop-blur-[2px] overflow-y-auto p-3 sm:p-6 md:p-8 flex items-start justify-center">
       <div className="w-full max-w-4xl bg-[#FFF7EF] rounded-2xl shadow-2xl border border-[#E5C18A]/40 overflow-hidden my-auto">
-        <div className="px-6 md:px-8 py-5 bg-[#2B080D] text-[#FFF7EF] flex items-center justify-between">
-          <div>
-            <h2 className="font-serif text-2xl font-semibold text-[#E5C18A]">
+        <div className="px-4 sm:px-6 md:px-8 py-4 sm:py-5 bg-[#2B080D] text-[#FFF7EF] flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#E5C18A]">
               Malaysia Secure Checkout
             </h2>
             <p className="text-xs text-[#FFF7EF]/75">
@@ -124,13 +124,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ open, items, user,
             type="button"
             onClick={onClose}
             aria-label="Close checkout"
-            className="w-10 h-10 rounded-lg flex items-center justify-center text-[#FFF7EF] hover:bg-white/10"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center text-[#FFF7EF] hover:bg-white/10 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="p-4 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           <div className="lg:col-span-7">
             {billplzPreview ? (
               <div className="bg-white border border-[#4B111B]/15 rounded-xl p-6 space-y-4">
@@ -244,7 +244,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ open, items, user,
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-[#28201F]/75 mb-1">City</label>
                     <input
@@ -313,17 +313,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ open, items, user,
             </div>
 
             <div className="pt-3 border-t border-[#28201F]/10">
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
                   placeholder="Promo code (WELCOME10 / DUBAI25)"
-                  className="flex-1 px-3 py-2 text-xs bg-[#FFF7EF] border border-[#28201F]/15 rounded-lg focus:outline-none focus:border-[#4B111B]"
+                  className="flex-1 px-3 py-2.5 sm:py-2 text-xs bg-[#FFF7EF] border border-[#28201F]/15 rounded-lg focus:outline-none focus:border-[#4B111B]"
                 />
                 <button
                   type="button"
                   onClick={handleApplyCoupon}
-                  className="px-3.5 py-2 text-xs font-medium rounded-lg bg-[#28201F] text-[#FFF7EF] hover:bg-[#4B111B]"
+                  className="px-4 py-2.5 sm:py-2 text-xs font-medium rounded-lg bg-[#28201F] text-[#FFF7EF] hover:bg-[#4B111B] whitespace-nowrap"
                 >
                   Apply
                 </button>

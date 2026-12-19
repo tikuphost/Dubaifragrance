@@ -22,8 +22,13 @@ use App\Core\Session;
     Complimentary Insured Peninsular Delivery on Orders Above RM250 · 100% Authentic UAE Imports
 </div>
 <header class="df-navbar border-bottom sticky-top">
-    <div class="container py-3 d-flex align-items-center justify-content-between gap-4">
-        <a href="/" class="df-brand text-decoration-none">DubaiFragrance.my</a>
+    <div class="container py-3 d-flex align-items-center justify-content-between gap-2 gap-md-4">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#dfMobileMenu" aria-controls="dfMobileMenu" aria-expanded="false" aria-label="Toggle navigation">
+                &#9776;
+            </button>
+            <a href="/" class="df-brand text-decoration-none">DubaiFragrance.my</a>
+        </div>
         <nav class="d-none d-lg-flex align-items-center gap-4">
             <a href="/" class="df-nav-link">Home</a>
             <div class="dropdown">
@@ -49,7 +54,7 @@ use App\Core\Session;
             </div>
             <a href="/contact" class="df-nav-link">Contact</a>
         </nav>
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
             <?php if (Session::get('user_id')): ?>
                 <a href="/account" class="df-nav-link">My Account</a>
             <?php else: ?>
@@ -57,6 +62,30 @@ use App\Core\Session;
                 <a href="/account/register" class="df-nav-link d-none d-sm-inline">Register</a>
             <?php endif; ?>
             <a href="/cart" class="btn df-btn-primary btn-sm px-3">Bag</a>
+        </div>
+    </div>
+    <div class="collapse d-lg-none border-top bg-white" id="dfMobileMenu">
+        <div class="container py-3 d-flex flex-column gap-2 small">
+            <a href="/" class="df-nav-link py-1">Home</a>
+            <div class="fw-semibold text-muted pt-1">Collections</div>
+            <div class="ps-3 d-flex flex-column gap-1">
+                <a href="/shop" class="df-nav-link py-1">All products</a>
+                <a href="/#our-brands" class="df-nav-link py-1">Our Brands</a>
+                <a href="/category/for-him" class="df-nav-link py-1">Men</a>
+                <a href="/category/for-her" class="df-nav-link py-1">Women</a>
+                <a href="/category/bukhoor" class="df-nav-link py-1">Bukhoor</a>
+                <a href="/category/air-freshener" class="df-nav-link py-1">Air Freshener</a>
+            </div>
+            <a href="/stores" class="df-nav-link py-1">Our Stores</a>
+            <a href="/about" class="df-nav-link py-1">About Us</a>
+            <a href="/blog" class="df-nav-link py-1">Blog</a>
+            <a href="/contact" class="df-nav-link py-1">Contact</a>
+            <?php if (!Session::get('user_id')): ?>
+                <div class="pt-2 border-top d-flex gap-2">
+                    <a href="/account/login" class="btn btn-outline-dark btn-sm flex-fill">Sign In</a>
+                    <a href="/account/register" class="btn df-btn-primary btn-sm flex-fill">Register</a>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </header>

@@ -139,17 +139,17 @@ export const AdminPreview: React.FC<AdminPreviewProps> = ({
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#28201F]/10 mb-8">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#28201F]/10 mb-6 sm:mb-8">
         <div>
           <p className="text-xs font-medium text-[#4B111B] mb-1">
             Protected /admin Console · RBAC &amp; Audit Logging Enabled in PHP MVC
           </p>
-          <h1 className="font-serif text-4xl font-semibold text-[#2B080D]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2B080D]">
             Store Operations Dashboard
           </h1>
         </div>
-        <div className="flex flex-wrap gap-1 p-1 bg-[#F3E7DB] rounded-lg">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1 p-1 bg-[#F3E7DB] rounded-lg overflow-x-auto touch-scroll-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {(
             [
               ['overview', 'Overview'],

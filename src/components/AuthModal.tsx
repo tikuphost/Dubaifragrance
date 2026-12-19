@@ -105,16 +105,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#2B080D]/60 backdrop-blur-[2px] overflow-y-auto p-4 flex items-center justify-center">
+    <div className="fixed inset-0 z-50 bg-[#2B080D]/60 backdrop-blur-[2px] overflow-y-auto p-3 sm:p-4 flex items-start sm:items-center justify-center">
       <div
         className="w-full max-w-lg bg-[#FFF7EF] rounded-2xl shadow-2xl border border-[#E5C18A]/40 overflow-hidden my-auto"
         role="dialog"
         aria-label={user ? 'Client Account' : 'Sign In or Register'}
       >
         {/* Header */}
-        <div className="px-6 py-5 bg-[#2B080D] text-[#FFF7EF] flex items-center justify-between">
-          <div>
-            <h2 className="font-serif text-2xl font-semibold text-[#E5C18A]">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 bg-[#2B080D] text-[#FFF7EF] flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#E5C18A]">
               {user ? `Welcome, ${user.fullName.split(' ')[0]}` : 'DubaiFragrance.my Account'}
             </h2>
             <p className="text-xs text-[#FFF7EF]/75">
@@ -127,14 +127,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close account modal"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#FFF7EF] hover:bg-white/10"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#FFF7EF] hover:bg-white/10 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {user ? (
             <div className="space-y-6">
               <div className="flex items-center gap-1 p-1 bg-[#F3E7DB] rounded-lg">

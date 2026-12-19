@@ -12,6 +12,12 @@
     font-family: var(--font-sans);
     background-color: #FFF7EF;
     color: #28201F;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
@@ -22,4 +28,8 @@
 
 .tabular-price {
   font-variant-numeric: tabular-nums;
+}
+
+.touch-scroll-x {
+  -webkit-overflow-scrolling: touch;
 }
